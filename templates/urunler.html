@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h3>Ürün Listesi</h3>
+<table class="table table-bordered table-hover">
+<thead class="table-light">
+<tr>
+<th>ID</th>
+<th>Barkod</th>
+<th>Ad</th>
+<th>Kategori</th>
+<th>Birim</th>
+<th>Min Stok</th>
+<th>Mevcut Stok</th>
+<th>İşlemler</th>
+</tr>
+</thead>
+<tbody>
+{% for u in urunler %}
+<tr class="{% if u.kritik_mi() %}table-danger{% endif %}">
+<td>{{ u.id }}</td>
+<td>{{ u.barkod }}</td>
+<td>{{ u.ad }}</td>
+<td>{{ u.kategori }}</td>
+<td>{{ u.birim }}</td>
+<td>{{ u.min_stok }}</td>
+<td>{{ u.mevcut_stok }}</td>
+<td>
+    <a href="{{ url_for('urun_duzenle', id=u.id) }}" class="btn btn-sm btn-primary">Düzenle</a>
+    <a href="{{ url_for('stok_cikis', id=u.id) }}" class="btn btn-sm btn-warning">Stok Çıkışı</a>
+</td>
+</tr>
+{% endfor %}
+</tbody>
+</table>
+{% endblock %}
+
+
+
+
